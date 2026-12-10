@@ -5,6 +5,7 @@ import { formatCurrency } from "@/lib/format";
 import { useCartStore } from "@/store/cart-store";
 import { ProductThumb } from "@/components/catalog/ProductThumb";
 import { Button } from "@/components/ui/Button";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 export function ProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -13,13 +14,14 @@ export function ProductPage() {
   const addItem = useCartStore((state) => state.addItem);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const { t, productName, productDescription } = useI18n();
 
   if (!product) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 text-center sm:px-6">
-        <p className="text-slate-600 dark:text-slate-300">Продуктът не беше намерен.</p>
+        <p className="text-slate-600 dark:text-slate-300">{t("product.notFound")}</p>
         <Link to="/" className="mt-3 inline-block text-blue-600 hover:underline dark:text-blue-400">
-          &larr; Назад към продуктите
+          {t("product.back")}
         </Link>
       </div>
     );
@@ -33,18 +35,20 @@ export function ProductPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
       <Link to="/" className="text-sm text-blue-600 hover:underline dark:text-blue-400">
-        &larr; Назад към продуктите
+        {t("product.back")}
       </Link>
 
       <div className="mt-4 grid grid-cols-1 gap-8 sm:grid-cols-2">
         <ProductThumb product={product} className="h-72 w-full rounded-xl" />
 
         <div className="flex flex-col gap-3">
-          <span className="text-sm font-medium text-blue-600 dark:text-blue-400">{product.category}</span>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{product.name}</h1>
-          <p className="text-slate-600 dark:text-slate-300">{product.description}</p>
+          <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
+            {t(`category.${product.category}`)}
+          </span>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{productName(product)}</h1>
+          <p className="text-slate-600 dark:text-slate-300">{productDescription(product)}</p>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Рейтинг: {product.rating.toFixed(1)} / 5 &middot; {product.stock} бр. в наличност
+            {t("product.rating", { rating: product.rating.toFixed(1), stock: product.stock })}
           </p>
           <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">
             {formatCurrency(product.price)}
@@ -52,7 +56,7 @@ export function ProductPage() {
 
           <div className="flex items-center gap-3">
             <label htmlFor="quantity" className="text-sm font-medium text-slate-700 dark:text-slate-200">
-              Количество
+              {t("product.quantity")}
             </label>
             <input
               id="quantity"
@@ -66,13 +70,13 @@ export function ProductPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Button onClick={handleAddToCart}>Добави в количката</Button>
+            <Button onClick={handleAddToCart}>{t("product.addToCart")}</Button>
             <Button variant="secondary" onClick={() => navigate("/cart")}>
-              Към количката
+              {t("product.goToCart")}
             </Button>
           </div>
           <span role="status" aria-live="polite" className="text-sm text-emerald-600 dark:text-emerald-400">
-            {added ? "Добавено в количката." : ""}
+            {added ? t("product.added") : ""}
           </span>
         </div>
       </div>

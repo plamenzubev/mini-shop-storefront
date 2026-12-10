@@ -1,27 +1,44 @@
 import { Link } from "react-router-dom";
 import { useCartCount } from "@/store/cart-store";
+import { useI18n } from "@/lib/i18n/i18n-context";
+import type { Locale } from "@/lib/i18n/translations";
 
 export function Navbar() {
   const count = useCartCount();
+  const { t, locale, setLocale } = useI18n();
 
   return (
     <header className="border-b border-slate-200 dark:border-slate-700">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link to="/" className="text-lg font-bold text-slate-900 dark:text-slate-100">
-          Mini Shop
+          {t("nav.brand")}
         </Link>
-        <Link
-          to="/cart"
-          className="relative inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
-          aria-label={`Количка, ${count} артикула`}
-        >
-          Количка
-          {count > 0 && (
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-xs font-semibold text-white">
-              {count}
-            </span>
-          )}
-        </Link>
+        <div className="flex items-center gap-3">
+          <label className="sr-only" htmlFor="locale-select">
+            Language
+          </label>
+          <select
+            id="locale-select"
+            value={locale}
+            onChange={(event) => setLocale(event.target.value as Locale)}
+            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          >
+            <option value="bg">BG</option>
+            <option value="en">EN</option>
+          </select>
+          <Link
+            to="/cart"
+            className="relative inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+            aria-label={t("nav.cartLabel", { count })}
+          >
+            {t("nav.cart")}
+            {count > 0 && (
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-xs font-semibold text-white">
+                {count}
+              </span>
+            )}
+          </Link>
+        </div>
       </div>
     </header>
   );

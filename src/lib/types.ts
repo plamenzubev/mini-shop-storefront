@@ -1,9 +1,11 @@
+export type ProductCategory = "backpacks" | "headphones" | "bottles" | "notebooks";
+
 export interface Product {
   id: string;
   name: string;
   description: string;
   price: number;
-  category: string;
+  category: ProductCategory;
   color: string;
   rating: number;
   stock: number;

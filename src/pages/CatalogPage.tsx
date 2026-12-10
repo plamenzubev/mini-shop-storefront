@@ -3,8 +3,10 @@ import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 export function CatalogPage() {
+  const { t, productName, productDescription } = useI18n();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string>("all");
 
@@ -12,49 +14,47 @@ export function CatalogPage() {
     return products.filter((product) => {
       const matchesSearch =
         !search ||
-        product.name.toLowerCase().includes(search.toLowerCase()) ||
-        product.description.toLowerCase().includes(search.toLowerCase());
+        productName(product).toLowerCase().includes(search.toLowerCase()) ||
+        productDescription(product).toLowerCase().includes(search.toLowerCase());
       const matchesCategory = category === "all" || product.category === category;
       return matchesSearch && matchesCategory;
     });
-  }, [search, category]);
+  }, [search, category, productName, productDescription]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Продукти</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Раници, слушалки, бутилки и тефтери за всеки ден.
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t("catalog.title")}</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("catalog.subtitle")}</p>
       </div>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">
           <Input
             id="search"
-            label="Търсене"
+            label={t("catalog.search.label")}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Търси по име или описание"
+            placeholder={t("catalog.search.placeholder")}
           />
         </div>
         <Select
           id="category"
-          label="Категория"
+          label={t("catalog.category.label")}
           value={category}
           onChange={(event) => setCategory(event.target.value)}
         >
-          <option value="all">Всички категории</option>
+          <option value="all">{t("catalog.category.all")}</option>
           {categories.map((cat) => (
             <option key={cat} value={cat}>
-              {cat}
+              {t(`category.${cat}`)}
             </option>
           ))}
         </Select>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Няма продукти, отговарящи на търсенето.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("catalog.empty")}</p>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((product) => (

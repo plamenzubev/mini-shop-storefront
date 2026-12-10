@@ -21,6 +21,7 @@ form validation.
 - **Tailwind CSS v4**
 - **Zustand** (persisted) for cart state
 - **React Hook Form + Zod** for checkout form state and validation
+- Custom lightweight **i18n** (Bulgarian / English)
 - **Vitest + Testing Library** for unit/component tests, **Playwright** for e2e
 
 ## Features
@@ -28,15 +29,17 @@ form validation.
 - Product catalog with search and category filtering
 - Product detail page with a quantity selector and an "added to cart" status message
 - Cart page: quantity editing, removing items, running total
-- Checkout form (name, email, address, card number) with validation errors in Bulgarian
+- Checkout form (name, email, address, card number) with validation errors, localized in Bulgarian/English
 - Order confirmation page with a generated order id, after which the cart is cleared
+- Bulgarian/English language toggle (UI chrome and product catalog text)
 
 ## Data layer
 
 There's no backend — the product catalog is static (`src/lib/products.ts`)
 and the cart is a Zustand store persisted to `localStorage`. Checkout is a
 demo form: submitting it doesn't call any payment provider, it just generates
-a mock order id and clears the cart.
+a mock order id and clears the cart. Product photos (`public/products/`) are
+free-license stock photos from [Pexels](https://www.pexels.com) (no attribution required).
 
 ## Running locally
 

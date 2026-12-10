@@ -9,6 +9,18 @@ test("catalog can be searched by name", async ({ page }) => {
   await expect(page.getByText("AirSound ANC слушалки")).toHaveCount(0);
 });
 
+test("language switcher translates the UI", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Продукти" })).toBeVisible();
+
+  await page.getByLabel("Language").selectOption("en");
+  await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
+  await expect(page.getByLabel("Search")).toBeVisible();
+
+  await page.getByLabel("Language").selectOption("bg");
+  await expect(page.getByRole("heading", { name: "Продукти" })).toBeVisible();
+});
+
 test("full purchase flow from catalog to order confirmation", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Търсене").fill("Urban Commuter");

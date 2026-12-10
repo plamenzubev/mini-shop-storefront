@@ -4,12 +4,14 @@ import { getProductById } from "@/lib/products";
 import { formatCurrency } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 import { ProductThumb } from "@/components/catalog/ProductThumb";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 export function CartPage() {
   const items = useCartStore((state) => state.items);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const navigate = useNavigate();
+  const { t, productName } = useI18n();
 
   const lines = items
     .map((item) => ({ item, product: getProductById(item.productId) }))
@@ -22,9 +24,9 @@ export function CartPage() {
   if (lines.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 text-center sm:px-6">
-        <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">Количката е празна</h1>
+        <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t("cart.empty")}</h1>
         <Link to="/" className="mt-3 inline-block text-blue-600 hover:underline dark:text-blue-400">
-          &larr; Разгледай продуктите
+          {t("product.back")}
         </Link>
       </div>
     );
@@ -32,7 +34,7 @@ export function CartPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-      <h1 className="mb-4 text-xl font-bold text-slate-900 dark:text-slate-100">Количка</h1>
+      <h1 className="mb-4 text-xl font-bold text-slate-900 dark:text-slate-100">{t("cart.title")}</h1>
 
       <ul className="flex flex-col gap-3">
         {lines.map(({ item, product }) => (
@@ -46,12 +48,12 @@ export function CartPage() {
                 to={`/product/${product.id}`}
                 className="font-medium text-slate-900 hover:underline dark:text-slate-100"
               >
-                {product.name}
+                {productName(product)}
               </Link>
               <p className="text-sm text-slate-500 dark:text-slate-400">{formatCurrency(product.price)}</p>
             </div>
             <label className="sr-only" htmlFor={`qty-${product.id}`}>
-              Количество за {product.name}
+              {t("cart.quantityFor", { name: productName(product) })}
             </label>
             <input
               id={`qty-${product.id}`}
@@ -69,17 +71,19 @@ export function CartPage() {
               type="button"
               onClick={() => removeItem(product.id)}
               className="text-sm text-red-600 hover:underline dark:text-red-400"
-              aria-label={`Премахни ${product.name} от количката`}
+              aria-label={t("cart.removeFor", { name: productName(product) })}
             >
-              Премахни
+              {t("cart.remove")}
             </button>
           </li>
         ))}
       </ul>
 
       <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 dark:border-slate-700">
-        <span className="text-lg font-semibold text-slate-900 dark:text-slate-100">Общо: {formatCurrency(total)}</span>
-        <Button onClick={() => navigate("/checkout")}>Към плащане</Button>
+        <span className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          {t("cart.total", { total: formatCurrency(total) })}
+        </span>
+        <Button onClick={() => navigate("/checkout")}>{t("cart.toCheckout")}</Button>
       </div>
     </div>
   );

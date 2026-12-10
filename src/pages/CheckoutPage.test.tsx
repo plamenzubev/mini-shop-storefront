@@ -3,17 +3,21 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 import { useCartStore } from "@/store/cart-store";
+import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { CheckoutPage } from "./CheckoutPage";
 
 beforeEach(() => {
   useCartStore.setState({ items: [{ productId: "p1", quantity: 1 }] });
+  window.localStorage.clear();
 });
 
 function renderCheckout() {
   return render(
-    <MemoryRouter initialEntries={["/checkout"]}>
-      <CheckoutPage />
-    </MemoryRouter>
+    <I18nProvider>
+      <MemoryRouter initialEntries={["/checkout"]}>
+        <CheckoutPage />
+      </MemoryRouter>
+    </I18nProvider>
   );
 }
 
