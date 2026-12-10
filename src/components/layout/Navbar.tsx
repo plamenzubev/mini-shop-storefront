@@ -8,9 +8,9 @@ export function Navbar() {
   const { t, locale, setLocale } = useI18n();
 
   return (
-    <header className="border-b border-slate-200 dark:border-slate-700">
+    <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/90">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link to="/" className="text-lg font-bold text-slate-900 dark:text-slate-100">
+        <Link to="/" className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
           {t("nav.brand")}
         </Link>
         <div className="flex items-center gap-3">
@@ -28,12 +28,12 @@ export function Navbar() {
           </select>
           <Link
             to="/cart"
-            className="relative inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="relative inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-accent hover:text-accent dark:border-slate-600 dark:text-slate-200 dark:hover:border-orange-400 dark:hover:text-orange-400"
             aria-label={t("nav.cartLabel", { count })}
           >
             {t("nav.cart")}
             {count > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-xs font-semibold text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-semibold text-white">
                 {count}
               </span>
             )}

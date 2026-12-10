@@ -23,9 +23,9 @@ export function CatalogPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t("catalog.title")}</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{t("catalog.subtitle")}</p>
+      <div className="mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-accent px-6 py-10 sm:px-10 sm:py-14">
+        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{t("catalog.title")}</h1>
+        <p className="mt-2 max-w-xl text-sm text-slate-200 sm:text-base">{t("catalog.subtitle")}</p>
       </div>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end">

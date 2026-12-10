@@ -26,7 +26,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         aria-invalid={Boolean(error)}
         aria-describedby={errorId}
         className={clsx(
-          "rounded-md border px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:bg-slate-800 dark:text-slate-100",
+          "rounded-md border px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-accent focus:ring-1 focus:ring-accent dark:bg-slate-800 dark:text-slate-100",
           error ? "border-red-500" : "border-slate-300 dark:border-slate-600",
           className
         )}

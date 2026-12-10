@@ -28,7 +28,7 @@ export function OrderConfirmationPage() {
       </p>
       <Link
         to="/"
-        className="mt-6 inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="mt-6 inline-block rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
       >
         {t("confirmation.back")}
       </Link>

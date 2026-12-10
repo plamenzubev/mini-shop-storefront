@@ -25,7 +25,7 @@ export function CartPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 text-center sm:px-6">
         <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t("cart.empty")}</h1>
-        <Link to="/" className="mt-3 inline-block text-blue-600 hover:underline dark:text-blue-400">
+        <Link to="/" className="mt-3 inline-block text-accent hover:underline dark:text-orange-400">
           {t("product.back")}
         </Link>
       </div>

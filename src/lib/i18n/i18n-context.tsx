@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { translations, type Locale, type TranslationKey } from "./translations";
 import { productTranslationsEn } from "./product-translations";
 import type { Product } from "../types";
@@ -31,6 +31,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       /* ignore storage errors (private mode, etc.) */
     }
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const t = useCallback(
     (key: TranslationKey, vars?: Record<string, string | number>) => {
