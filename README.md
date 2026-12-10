@@ -4,7 +4,7 @@ A demo e-commerce storefront built to showcase a modern frontend stack:
 product catalog, search/filtering, product detail, cart and a checkout flow
 with validation.
 
-**Live demo:** _TODO: add Vercel URL after deployment_
+**Live demo:** https://mini-shop-storefront.vercel.app/
 
 ## Why this project
 
